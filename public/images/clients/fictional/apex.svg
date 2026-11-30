@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" fill="none">
+  <g transform="translate(6, 4)">
+    <path d="M4 24L14 4l10 20-5-3-5-10-5 10-5 3z" fill="#ADFF2F"/>
+    <circle cx="14" cy="18" r="3" fill="#090A0F"/>
+  </g>
+  <text x="44" y="24" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="900" letter-spacing="0.08em" fill="#090A0F">APEX</text>
+</svg>

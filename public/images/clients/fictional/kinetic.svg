@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 36" fill="none">
+  <g transform="translate(6, 5)">
+    <path d="M2 22l6-18h5l-6 18H2z" fill="#10B981"/>
+    <path d="M10 22l6-18h5l-6 18h-5z" fill="#059669"/>
+    <path d="M18 22l6-18h5l-6 18h-5z" fill="#A3E635"/>
+  </g>
+  <text x="44" y="24" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.02em" fill="#0F172A">Kinetic</text>
+</svg>

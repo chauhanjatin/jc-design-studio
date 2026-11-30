@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 36" fill="none">
+  <g transform="translate(6, 4)">
+    <path d="M0 0h18v9H9l9 9H0V0zm0 18h9v9l-9-9z" fill="#0055FF"/>
+  </g>
+  <text x="38" y="25" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.02em" fill="#0055FF">Framer</text>
+</svg>

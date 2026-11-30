@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" fill="none">
+  <g transform="translate(6, 4)">
+    <path d="M15.5 0L3 16h11.5L8.5 28l15-16H12l3.5-12z" fill="#3ECF8E"/>
+  </g>
+  <text x="40" y="25" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.03em" fill="#3ECF8E">supabase</text>
+</svg>

@@ -1,26 +1,249 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* =========================================================================
+     PRIMARY THEME COLOR
+     Change this single value to customize the entire portfolio color palette.
+     ========================================================================= */
+  --color-primary: #210124;
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 65%, black);
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 82%, white);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-title: var(--font-instrument-serif), "Playfair Display", Georgia, serif;
+  --font-display: var(--font-anton), "Impact", "Arial Black", sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff;
+  --foreground: #090a0f;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto !important;
+  overscroll-behavior-y: auto;
+}
+
+/* Lenis Smooth Scroll Setup */
+html.lenis,
+html.lenis body {
+  height: auto !important;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-smooth .calendly-embed-frame,
+.lenis.lenis-smooth .calendly-inline-widget iframe {
+  pointer-events: auto !important;
+}
+
+/* Offset for anchored sections accounting for sticky navbar */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+#work {
+  scroll-margin-top: 0 !important;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+/* Hide scrollbar for clean horizontal rails */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================================
+   ANIMATIONS & VISUAL EFFECTS
+   ========================================================================= */
+
+/* Sound Bar Width Keyframes (SoundToggle) */
+@keyframes soundWidth1 {
+
+  0%,
+  100% {
+    width: 14px;
+  }
+
+  50% {
+    width: 22px;
+  }
+}
+
+@keyframes soundWidth2 {
+
+  0%,
+  100% {
+    width: 9px;
+  }
+
+  50% {
+    width: 18px;
+  }
+}
+
+@keyframes soundWidth3 {
+
+  0%,
+  100% {
+    width: 14px;
+  }
+
+  50% {
+    width: 24px;
+  }
+}
+
+@keyframes soundWidth4 {
+
+  0%,
+  100% {
+    width: 28px;
+  }
+
+  50% {
+    width: 16px;
+  }
+}
+
+/* Logo Marquee Scrolling Animation (TrustedClientsSection) */
+@keyframes logoScroll {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-logo-scroll {
+  display: flex;
+  flex-shrink: 0;
+  animation: logoScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-logo-scroll {
+  animation-play-state: paused;
+}
+
+/* Edge Fade Mask for seamless marquee bounds */
+.mask-edge-fade {
+  mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 1) 10%,
+      rgba(0, 0, 0, 1) 90%,
+      rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 1) 10%,
+      rgba(0, 0, 0, 1) 90%,
+      rgba(0, 0, 0, 0) 100%);
+}
+
+/* Client Logo: Pure black silhouette by default, full vibrant color on hover */
+.client-logo {
+  filter: grayscale(100%) brightness(0);
+  opacity: 0.85;
+  transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.client-item:hover .client-logo,
+.client-logo:hover {
+  filter: grayscale(0%) brightness(1) invert(0);
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* =========================================================================
+   PRE-FOOTER CTA CARD GRADIENT
+   ========================================================================= */
+.cta-card-gradient {
+  background: linear-gradient(135deg,
+      color-mix(in srgb, var(--color-primary) 78%, white) 0%,
+      var(--color-primary) 42%,
+      color-mix(in srgb, var(--color-primary) 68%, black) 100%);
+}
+
+.cta-gradient-glow {
+  box-shadow: 0 25px 65px -15px color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+
+/* =========================================================================
+   HERO ENTRANCE ANIMATIONS (SMOOTH FADE & GLIDE)
+   ========================================================================= */
+
+@keyframes heroLineFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-fade-up {
+  opacity: 0;
+  animation: heroLineFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Accessibility: reduce motion when user prefers */
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

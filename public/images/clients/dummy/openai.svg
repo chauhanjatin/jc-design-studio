@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 36" fill="none">
+  <g transform="translate(6, 4)">
+    <circle cx="14" cy="14" r="13" stroke="#10A37F" stroke-width="2.5"/>
+    <circle cx="14" cy="14" r="6" fill="#10A37F"/>
+  </g>
+  <text x="42" y="25" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.03em" fill="#10A37F">OpenAI</text>
+</svg>
