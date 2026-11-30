@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink, Globe, Maximize2, X } from "lucide-react";
 import { CaseStudy } from "@/data/caseStudies";
 import { useAudio } from "@/context/AudioContext";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 interface WireframeHeroProps {
   caseStudy: CaseStudy;
@@ -65,11 +66,10 @@ export function WireframeHero({ caseStudy }: WireframeHeroProps) {
           </span>
         </div>
 
-        {/* Project Kicker & Meta Pill Badge */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 dark:bg-zinc-900/80 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-600 dark:border-white/10 dark:text-zinc-300 shadow-xs backdrop-blur-md mb-4">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
+        {/* Project Kicker */}
+        <SectionEyebrow className="mb-3">
           Case Study • {caseStudy.category}
-        </div>
+        </SectionEyebrow>
 
         {/* =================================================================== */}
         {/* 2. "2 line" TITLE & SUBTITLE (EXACTLY AS DRAWN)                     */}

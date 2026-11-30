@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useAudio } from "@/context/AudioContext";
 import { openCalendly } from "@/components/CalendlyModal";
 import { SITE_CONFIG } from "@/config/site";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 /**
  * ============================================================================
@@ -74,11 +75,10 @@ export function CtaSection({ className = "" }: CtaSectionProps) {
 
             {/* Left: Availability Pill + Headline + Subtitle + Primary Actions */}
             <div className="space-y-2 sm:space-y-2.5 max-w-xl">
-              {/* Live Availability Pill */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-white/95 shadow-xs backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
+              {/* Live Availability Eyebrow */}
+              <SectionEyebrow tone="dark">
                 {SITE_CONFIG.availability}
-              </div>
+              </SectionEyebrow>
 
               {/* Title & Editorial Subtitle */}
               <div>

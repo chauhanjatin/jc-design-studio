@@ -8,6 +8,7 @@ import { useAudio } from "@/context/AudioContext";
 import { openCalendly } from "@/components/CalendlyModal";
 import { SITE_CONFIG } from "@/config/site";
 import { scrollToTarget } from "@/lib/scroll";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 /**
  * Editorial landing hero with intro copy, primary CTAs, and portrait card.
@@ -26,13 +27,12 @@ export function Hero() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Editorial Copy & Actions */}
           <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col items-start justify-center text-left">
-            <div
-              className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 dark:bg-zinc-900/80 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-600 dark:border-white/10 dark:text-zinc-300 shadow-xs backdrop-blur-md mb-6 hero-fade-up"
+            <SectionEyebrow
+              className="mb-4 sm:mb-5 hero-fade-up"
               style={{ animationDelay: "50ms" }}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
               {SITE_CONFIG.personName} • {SITE_CONFIG.role}
-            </div>
+            </SectionEyebrow>
 
             <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-[-0.03em] text-primary leading-[1.08] mb-6">
               <span className="block hero-fade-up" style={{ animationDelay: "160ms" }}>

@@ -13,6 +13,7 @@ import {
 import { WORK_EXPERIENCE, WorkExperienceItem } from "@/data/experience";
 import { useAudio } from "@/context/AudioContext";
 import { SITE_CONFIG } from "@/config/site";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 interface ExperienceTimelineProps {
   className?: string;
@@ -79,10 +80,9 @@ export function ExperienceTimeline({
         {/* ================================================================= */}
         <div className="mb-12 sm:mb-16 pb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 dark:bg-zinc-900/80 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-600 dark:border-white/10 dark:text-zinc-300 shadow-xs backdrop-blur-md mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
+            <SectionEyebrow className="mb-3">
               Career History • 13+ Years
-            </div>
+            </SectionEyebrow>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-primary">
               Work Experience
             </h2>

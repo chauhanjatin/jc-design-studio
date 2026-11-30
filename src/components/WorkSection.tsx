@@ -12,6 +12,7 @@ import { useAudio } from "@/context/AudioContext";
 import { FEATURED_PROJECTS } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { getLenis, scrollToTarget } from "@/lib/scroll";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 /**
  * ============================================================================
@@ -225,10 +226,9 @@ export function WorkSection() {
           <div className="flex items-center justify-between gap-4">
             <div>
               {/* Eyebrow Label matching site theme */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 dark:bg-zinc-900/80 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-600 dark:border-white/10 dark:text-zinc-300 shadow-xs backdrop-blur-md mb-3">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
+              <SectionEyebrow className="mb-2.5">
                 Selected Work (0{FEATURED_PROJECTS.length})
-              </div>
+              </SectionEyebrow>
 
               {/* Section Headline */}
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] text-primary leading-tight">

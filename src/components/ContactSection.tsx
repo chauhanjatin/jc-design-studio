@@ -6,6 +6,7 @@ import { useAudio } from "@/context/AudioContext";
 import { openCalendly } from "@/components/CalendlyModal";
 import { SITE_CONFIG } from "@/config/site";
 import { SocialLinks } from "@/components/SocialLinks";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 export function ContactSection() {
   const { playUiSound } = useAudio();
@@ -87,10 +88,9 @@ export function ContactSection() {
         {/* Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
           {/* Top Eyebrow Tag */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 dark:bg-zinc-900/80 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-600 dark:border-white/10 dark:text-zinc-300 shadow-xs backdrop-blur-md mb-6 sm:mb-8">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
-            Contact • Jatin Chauhan • Senior UX/UI Designer
-          </div>
+          <SectionEyebrow className="mb-4 sm:mb-5">
+            Contact • {SITE_CONFIG.personName} • {SITE_CONFIG.role}
+          </SectionEyebrow>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-zinc-950 mb-4 leading-[1.1]">
             Let&apos;s build something <br className="hidden sm:inline" />

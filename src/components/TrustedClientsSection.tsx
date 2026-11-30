@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { useAudio } from "@/context/AudioContext";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 interface Client {
   name: string;
@@ -37,10 +38,9 @@ export function TrustedClientsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8 md:px-12 mb-8 sm:mb-12">
         <div className="flex flex-col items-center text-center">
           {/* Eyebrow Label matching site theme */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 dark:bg-zinc-900/80 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-600 dark:border-white/10 dark:text-zinc-300 shadow-xs backdrop-blur-md mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
+          <SectionEyebrow className="mb-3">
             Trusted Clients
-          </div>
+          </SectionEyebrow>
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-zinc-950 dark:text-white">
             Trusted by Ambitious Brands & Startups

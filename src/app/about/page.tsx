@@ -11,6 +11,7 @@ import { useAudio } from "@/context/AudioContext";
 import { openCalendly } from "@/components/CalendlyModal";
 import { SITE_CONFIG } from "@/config/site";
 import { scrollToTarget } from "@/lib/scroll";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 export default function AboutPage() {
   const { playUiSound } = useAudio();
@@ -34,10 +35,9 @@ export default function AboutPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-8 md:px-12 w-full">
 
             {/* Top Eyebrow Tag */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 dark:bg-zinc-900/80 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-600 dark:border-white/10 dark:text-zinc-300 shadow-xs backdrop-blur-md mb-6 sm:mb-8">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
-              About Jatin Chauhan • Senior UX/UI Designer
-            </div>
+            <SectionEyebrow className="mb-4 sm:mb-5">
+              About {SITE_CONFIG.personName} • {SITE_CONFIG.role}
+            </SectionEyebrow>
 
             {/* Scaled Editorial Headline */}
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4rem] font-semibold tracking-[-0.03em] text-primary leading-[1.1] mb-6 sm:mb-8 max-w-5xl">

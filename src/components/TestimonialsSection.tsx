@@ -2,18 +2,17 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Quote, Sparkles, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useAudio } from "@/context/AudioContext";
+import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 export interface Testimonial {
   id: string;
   name: string;
   role: string;
   company: string;
-  project: string;
   image: string;
   quote: string;
-  impactMetric: string;
 }
 
 /**
@@ -26,44 +25,36 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Aman Sharma",
     role: "Co-Founder & Product Lead",
     company: "LearnBud",
-    project: "LearnBud AI Mobile App",
     image: "/images/testimonials/client-sarah.jpg",
     quote:
       "Working with Jatin was effortless. He took our complex AI tutoring architecture and translated it into a streamlined mobile experience that our beta learners immediately understood. His speed in Figma and attention to micro-interactions saved our engineering team weeks of rework.",
-    impactMetric: "+74% Course Completion • 4.9 ★ Beta Rating",
   },
   {
     id: "trudentz",
     name: "Dr. Rachel Mehta",
     role: "Clinical Director & Founder",
     company: "Trudentz Dental",
-    project: "Trudentz Dental Website & Booking",
     image: "/images/testimonials/client-elena.jpg",
     quote:
       "We needed our digital presence to convey the exact same clinical precision and comfort our patients experience in person. Jatin delivered a modern, trustworthy design and booking flow that significantly increased our consultation inquiries from week one.",
-    impactMetric: "3.8x Booking Conversion • 94% Patient NPS",
   },
   {
     id: "workiesta",
     name: "David Chen",
     role: "Head of Engineering",
     company: "Workiesta",
-    project: "Workiesta Marketplace Platform",
     image: "/images/testimonials/client-marcus.jpg",
     quote:
       "Jatin is one of the rare designers who genuinely understands engineering constraints and design tokens. His Figma libraries were spotless, making component handoff completely friction-free. We shipped our MVP a month ahead of schedule.",
-    impactMetric: "42% Faster Onboarding • 60+ Academies",
   },
   {
     id: "demysti5",
     name: "Elena Rostova",
     role: "VP of Product",
     company: "DeMysti5 Analytics",
-    project: "DeMysti5 Financial Intelligence",
     image: "/images/testimonials/client-elena.jpg",
     quote:
       "Turning dense financial metrics into clean, digestible data visualizations is extremely difficult. Jatin brought exceptional clarity to our dashboard hierarchy so executive users can pinpoint critical trends in seconds.",
-    impactMetric: "3.4x Faster Decision Velocity",
   },
 ];
 
@@ -119,10 +110,9 @@ export function TestimonialsSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 dark:bg-zinc-900/80 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-600 dark:border-white/10 dark:text-zinc-300 shadow-xs backdrop-blur-md mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
+            <SectionEyebrow className="mb-3">
               Client Endorsements
-            </div>
+            </SectionEyebrow>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-zinc-950 leading-[1.12]">
               Trusted by founders <br className="hidden sm:inline" />
@@ -175,42 +165,20 @@ export function TestimonialsSection() {
                 />
               </div>
 
-              {/* Verified Badge */}
+              {/* Client Name & Role */}
               <div className="pt-1">
-                <div className="flex items-center gap-1.5 text-xs font-mono text-emerald-700 font-medium mb-1">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                  <span>Verified Collaboration</span>
-                </div>
                 <h3 className="text-base font-bold text-zinc-950 tracking-tight">
                   {activeTestimonial.name}
                 </h3>
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-zinc-500 mt-0.5">
                   {activeTestimonial.role}, <span className="font-medium text-zinc-800">{activeTestimonial.company}</span>
                 </p>
-              </div>
-
-              {/* Metric Tag */}
-              <div className="pt-2 border-t border-black/[0.06]">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 block mb-0.5">
-                  Verified Outcome
-                </span>
-                <span className="text-xs font-semibold text-emerald-800 font-mono">
-                  {activeTestimonial.impactMetric}
-                </span>
               </div>
             </div>
           </div>
 
-          {/* Right: Editorial Quote & Context */}
+          {/* Right: Editorial Quote */}
           <div className="lg:col-span-8 flex flex-col justify-between space-y-6 sm:space-y-8">
-            {/* Project Pill */}
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-500 self-start">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              <span className="font-semibold text-zinc-900">{activeTestimonial.project}</span>
-              <span className="text-zinc-300">•</span>
-              <span>Client Review</span>
-            </div>
-
             {/* Editorial Quote */}
             <blockquote className="relative">
               <Quote className="h-8 w-8 text-primary/20 mb-2 rotate-180" />
