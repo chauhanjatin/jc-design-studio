@@ -20,5 +20,6 @@ export const SITE_CONFIG = {
     linkedin: "https://linkedin.com",
     dribbble: "https://dribbble.com",
     instagram: "https://instagram.com",
+    behance: "https://behance.net",
   },
 } as const;

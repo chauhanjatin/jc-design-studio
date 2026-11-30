@@ -7,6 +7,7 @@ import { Copy, Check, ArrowUpRight, FileText, Calendar } from "lucide-react";
 import { useAudio } from "@/context/AudioContext";
 import { openCalendly } from "@/components/CalendlyModal";
 import { SITE_CONFIG } from "@/config/site";
+import { SocialLinks } from "@/components/SocialLinks";
 
 interface FooterProps {
   brandName?: string;
@@ -71,19 +72,6 @@ export function Footer({
             <p className="text-sm text-zinc-600 leading-relaxed max-w-md font-normal">
               Senior Product &amp; UX/UI Designer with over 13 years crafting intuitive digital products, scalable design systems, and high-converting web and mobile experiences.
             </p>
-
-            {/* Live Availability & Upwork Credibility Tag */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 dark:bg-zinc-900/80 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-600 dark:border-white/10 dark:text-zinc-300 shadow-xs backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#adff2f]" />
-                Available for select projects
-              </div>
-
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-zinc-50 px-3 py-1 font-mono text-xs text-zinc-700">
-                <span className="text-primary font-bold">★</span>
-                <span>Top Rated Freelancer</span>
-              </div>
-            </div>
           </div>
 
           {/* Middle Column: Clean Navigation */}
@@ -159,7 +147,7 @@ export function Footer({
               )}
             </div>
 
-            {/* CTA Button & Social Channels */}
+            {/* CTA Buttons Row */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
@@ -183,41 +171,10 @@ export function Footer({
                 <span>Get in touch</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
-
-              {/* Social Channels */}
-              <div className="flex items-center gap-3 text-zinc-500">
-                <a
-                  href={SITE_CONFIG.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="hover:text-zinc-950 transition-colors p-1"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-                    <rect x="2.5" y="2.5" width="19" height="19" rx="4" />
-                    <line x1="7.5" y1="10.5" x2="7.5" y2="16.5" />
-                    <circle cx="7.2" cy="7.2" r="1" fill="currentColor" stroke="none" />
-                    <path d="M11.5 16.5v-6" />
-                    <path d="M11.5 13.2c0-1.4 1-2.2 2.3-2.2 1.3 0 2.2.8 2.2 2.2v3.3" />
-                  </svg>
-                </a>
-
-                <a
-                  href={SITE_CONFIG.socials.dribbble}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Dribbble"
-                  className="hover:text-zinc-950 transition-colors p-1"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
-                    <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
-                    <path d="M8.5 2.5c4.77 5.75 6.64 11.23 7.73 19" />
-                  </svg>
-                </a>
-              </div>
             </div>
+
+            {/* Social Channels (Positioned below CTA buttons) */}
+            <SocialLinks size="sm" className="gap-3 pt-1 text-zinc-500" />
           </div>
         </div>
 
